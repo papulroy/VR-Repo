@@ -1,13 +1,17 @@
 import {test, expect} from "@playwright/test"
 
-test.only('Upload a single file', async ({page}) =>{
+test.only('Upload using fileChooser', async ({page}) =>{
 
     await page.goto('https://practice.expandtesting.com/upload')
-    const fileChoosePromise = await page.waitForEvent('filechooser')
-    await page.getByTestId('file-upload').click()
-    const fileChooser = await fileChoosePromise
+    const uploadButton = await page.getByTestId('btn-file-resume')
+    const fileChooserPromise = await page.waitForEvent('filechooser')
+    await uploadButton.click()
+    const fileChooser = await fileChooserPromise
     const filePath = 'test-data/THIS IS VR TEST - TEXT document - Copy.txt'
     await fileChooser.setFiles(filePath)
+    const uploadStatus = page.getByTestId('upload-hidden-status')
+    expect(uploadStatus).toHaveText(/File uploaded successfully/)
+
     })
 
 test.only('Upload a single file - type 2', async ({page}) =>{
