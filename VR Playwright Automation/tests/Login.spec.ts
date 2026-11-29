@@ -2,7 +2,7 @@ import {expect , Browser, request } from "@playwright/test"
 import {test} from "../Fixtures"
 
 
-test("Login test", async ({page}) => {
+test("Login test", async ({page, browser, context}) => {
 
 await page.goto('https://demo.suiteondemand.com/index.php?action=Login&module=Users');
 
