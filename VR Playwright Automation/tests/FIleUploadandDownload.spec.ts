@@ -21,7 +21,7 @@ test.only('Upload a single file - type 2', async ({page}) =>{
     const filePath = 'test-data/THIS IS VR TEST - TEXT document - Copy.txt'
     await fileInput.click() 
     fileInput.setInputFiles(filePath)
-    await expect(fileInput).toHaveValue('/VR TEST/')
+    await expect(fileInput).toHaveValue(/VR TEST/)
     const upload = page.getByTestId('file-submit')
     await upload.click()
     expect(upload).toContainText('File uploaded')
